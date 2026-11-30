@@ -1,0 +1,85 @@
+ONE HOUR — PHOTOBOOTH VERY BAD NIGHT
+Notice d’installation sur le PC Windows
+
+Le backoffice est déjà déployé. Cette archive contient le kit à installer
+sur le PC qui accède au dossier réseau des JPG du photobooth.
+
+1. PRÉPARER LE PC
+- Installer Python 3.12 ou plus récent pour Windows avec le lanceur « py »
+  et Tkinter (inclus dans l’installation standard).
+- Extraire tout le ZIP dans un dossier sur le PC.
+- Ouvrir le dossier des photos dans l’Explorateur Windows pour vérifier
+  que ce compte peut lire les fichiers, créer des dossiers et déplacer les JPG.
+
+2. GÉNÉRER LE CODE
+- Dans le backoffice, avec un compte administrateur ou propriétaire :
+  Paramètres > Appairer le photobooth.
+- Choisir Very Bad Night, puis « Générer un code ».
+- Le code est utilisable une seule fois et valable dix minutes.
+
+3. CHOISIR LE DOSSIER ET APPAIRER LE PC
+- Double-cliquer sur Installer.cmd dans le dossier extrait.
+- Dans « Dossier réseau des photos », cliquer sur « Parcourir… ».
+- Sélectionner exactement le dossier où arrivent les nouveaux JPG.
+  Choisir le dossier d’arrivée, avant les sous-dossiers d’archives.
+- Si nécessaire, coller son chemin réseau dans le champ, par exemple :
+  \\serveur\partage\photobooth
+- Saisir le code du backoffice, puis cliquer sur « Associer ce PC ».
+- Attendre la confirmation d’appairage. Le dossier est mémorisé.
+
+4. FONCTIONNEMENT
+- Une tâche Windows vérifie le dossier toutes les cinq minutes.
+- Garder le PC allumé et le compte ayant installé le kit connecté.
+  Verrouiller l’écran est possible. Fermer la session ou éteindre le PC
+  interrompt les passages. Après redémarrage et connexion au même compte,
+  la synchronisation reprend automatiquement, sans réappairage.
+- Chaque JPEG est associé au créneau Very Bad Night correspondant à
+  son heure de création. Un transfert répété ne crée pas de doublon.
+- Après la clôture et confirmation de réception par le backoffice,
+  les JPG sont déplacés dans archives-photobooth/session-ID.
+- Les photos ambiguës, hors créneau ou en erreur restent dans le dossier
+  d’arrivée pour éviter une perte ou une mauvaise association.
+- La purge des JPG archivés après sept jours est activée à l’installation.
+
+5. VÉRIFIER UNE PREMIÈRE SESSION
+- Vérifier que l’heure de création du JPG sur le partage correspond à
+  l’heure de prise de la photo.
+- Après un passage, vérifier sa présence sur la bonne réservation.
+- Ouvrir la session dans l’appli Photo après la synchronisation.
+- Après clôture, vérifier le déplacement vers l’archive de cette session.
+
+LIMITES ACTUELLES
+L’appli Photo ne déclenche pas encore un dernier passage du PC avant
+l’envoi. Les dernières photos peuvent manquer dans le mail si elles
+arrivent après le chargement de la session ou entre deux passages.
+Le fonctionnement complet sur le PC et le partage réseau reste à valider.
+
+RÉGLAGES ET DIAGNOSTIC
+Les réglages et le journal du dernier passage sont dans :
+%LOCALAPPDATA%\OneHour\Photobooth
+- config.json : dossier mémorisé et option purge_archive_after_7_days.
+  Mettre cette option à false pour conserver les archives.
+- dernier-passage.log : résultat du dernier passage.
+- Le jeton est chiffré pour le compte Windows utilisé à l’installation.
+  Garder config.json sur ce PC.
+- Pour choisir un autre dossier, relancer Installer.cmd avec un nouveau
+  code généré dans le backoffice.
+- L’accès du PC peut être révoqué depuis la page d’appairage du backoffice.
+
+RÉPARER LE DÉMARRAGE AUTOMATIQUE (PC DÉJÀ APPAIRÉ)
+- Extraire tout le nouveau ZIP.
+- Avec le même compte Windows que lors de l’appairage, double-cliquer
+  sur Reparer-demarrage.cmd. Ne pas utiliser un autre compte administrateur.
+- Aucun nouveau code nécessaire : dossier et appairage sont conservés.
+- La fenêtre peut se fermer : les passages se font en arrière-plan.
+- Redémarrer, ouvrir ce même compte et vérifier après cinq minutes
+  la date de modification de dernier-passage.log dans le dossier de diagnostic.
+- Si le partage réseau n’est pas encore accessible, un autre essai a lieu
+  cinq minutes plus tard. Le PC ne synchronise pas avant la connexion Windows.
+
+ARRÊTER OU REPRENDRE LA SYNCHRONISATION
+- Ouvrir le Planificateur de tâches, puis sa Bibliothèque.
+- Trouver « One Hour - Photobooth Very Bad Night ».
+- Clic droit > Désactiver pour empêcher les prochains passages.
+- Clic droit > Fin pour arrêter un passage en cours.
+- Pour reprendre : Activer, puis Exécuter. Photos et appairage conservés.
